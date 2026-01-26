@@ -6,7 +6,7 @@ class Maktab(models.Model):
     name = models.CharField(max_length=100)
     started_at = models.DateField()
     image = models.ImageField(upload_to='rasm/', blank=True, null=True)
-    direktor = models.ForeignKey(User, on_delete=models.SET_DEFAULT)
+    direktor = models.ForeignKey(User, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -32,7 +32,7 @@ class Oqituvchi(models.Model):
     surname = models.CharField(max_length=100)
     age = models.IntegerField(default=0)
     born_at = models.DateField()
-    maktab = models.ManyToManyField(Maktab)
+    maktab = models.ForeignKey(Maktab, on_delete=models.SET_NULL, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -43,7 +43,7 @@ class Oqituvchi(models.Model):
 class Gurux(models.Model):
     name = models.CharField(max_length=100)
     ustoz = models.ForeignKey(Oqituvchi, on_delete=models.CASCADE)
-    oquvchilar = models.ManyToManyField(Oquvchi)
+    oquvchilar = models.ForeignKey(Oquvchi, on_delete=models.SET_NULL, null=True)
     starts_at = models.DateField()
     ends_at = models.DateField()
     lesson_time = models.DateField()

@@ -117,7 +117,7 @@ class OquvchiApiVIew(APIView):
 
     def delete(self, request, pk=None):
         try:
-            maktab = Maktab.objects.get(id=pk)
+            maktab = Oquvchi.objects.get(id=pk)
             maktab.delete()
             msg = 'Oquvchi deleted succesfully'
         except:
