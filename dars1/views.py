@@ -2,10 +2,11 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from .models import School, Student
 from .serializer import SchoolSerializer, StudentSerializer
+from rest_framework.permissions import IsAuthenticated, AllowAny
 # Create your views here.
 
-
 class SchoolApiVIew(APIView):
+    permission_classes = [IsAuthenticated]
     
     def get(self, request, pk=None):
         print(pk)
@@ -68,8 +69,8 @@ class SchoolApiVIew(APIView):
     
 
 
-
 class StudentApiView(APIView):
+
     def get(self, request, pk=None):
         print(pk)
         if pk:
@@ -127,3 +128,12 @@ class StudentApiView(APIView):
                 'message': msg
             }
         )
+    
+class TestApiView(APIView):
+    permission_classes = [IsAuthenticated]
+    def get(self, request, pk=None):
+        return Response(
+            {
+                'message': 'hello world'
+            }
+)
