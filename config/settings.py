@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     'dars1',
     'rest_framework_simplejwt',
     'uygavazifa',
+    'magazin',
+    'myapp',
 ]
 
 MIDDLEWARE = [

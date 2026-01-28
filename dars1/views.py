@@ -68,7 +68,6 @@ class SchoolApiVIew(APIView):
         )
     
 
-
 class StudentApiView(APIView):
 
     def get(self, request, pk=None):
@@ -128,6 +127,7 @@ class StudentApiView(APIView):
                 'message': msg
             }
         )
+  
     
 class TestApiView(APIView):
     permission_classes = [IsAuthenticated]

@@ -28,4 +28,4 @@ class GuruxAdmin(admin.ModelAdmin):
     search_fields = ['name', 'ustoz', 'oquvchilar', 'starts_at', 'ends_at', 'lesson_time']
     list_filter = ['name', 'ustoz', 'starts_at', 'ends_at', 'lesson_time']
 
-admin.site.register(Gurux, GuruxAdmin)
+admin.site.register(Gurux, GuruxAdmin)  

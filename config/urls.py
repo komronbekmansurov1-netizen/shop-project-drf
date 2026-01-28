@@ -28,7 +28,10 @@ urlpatterns = [
     path('school/', include('dars1.urls')),
     path('test/test-view/', include('dars1.urls')),
     path('auth/login/', TokenObtainPairView.as_view(), name='login uchun'),
-    path('auth/refresh/', TokenRefreshView.as_view(), name='refresh uchun')
+    path('auth/refresh/', TokenRefreshView.as_view(), name='refresh uchun'),
+    path('magazin/', include('magazin.urls')),
+    path('maktab/', include('uygavazifa.urls')),
+    path('cola/', include('myapp.urls'))
 ]
 
 

@@ -5,6 +5,9 @@ class SchoolType(models.TextChoices):
     davlat = 'davlat', 'Davlat maktabi'
     xususiy = 'xususiy', 'Xususiy maktab'
 
+
+
+
 class School(models.Model):
     name = models.CharField(max_length=255)
     students_count = models.IntegerField(default=0)
